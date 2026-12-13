@@ -16,10 +16,17 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>
   html, body { margin: 0; height: 100%; background: #0A121A; overflow: hidden; }
-  body { padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); box-sizing: border-box; }
-  /* A faixa "Built with Streamlit" fica nos últimos ~34px do app incorporado e não dá pra desligar.
-     O iframe fica um pouco mais alto que a tela e a faixa sobra fora da vista. */
-  iframe { display: block; width: 100%; height: calc(100% + 44px); border: 0; }
+  body { position: relative; }
+  /* O Streamlit põe o app incorporado numa moldura branca, com cantos redondos e a faixa
+     "Built with Streamlit / Fullscreen" embaixo, e não deixa desligar. O iframe fica um pouco
+     maior que a tela em todos os lados: a moldura e a faixa sobram fora da vista. */
+  iframe {
+    position: absolute; border: 0; display: block;
+    top: calc(env(safe-area-inset-top) - 8px);
+    left: -8px;
+    width: calc(100% + 16px);
+    height: calc(100% - env(safe-area-inset-top) + 60px);
+  }
 </style>
 </head>
 <body>
